@@ -57,6 +57,7 @@ describe("trajets", () => {
     expect(distance(bourse, gare)).toBeLessThan(2200);
     expect(estimer(bourse, gare, "velo")).toBeLessThan(estimer(bourse, gare, "pied"));
     expect(texteDistance(853)).toBe("850 m");
+    expect(texteDistance(998)).toBe("1 km");
     expect(texteDistance(2516)).toBe("2,5 km");
     expect(texteDuree(65)).toBe("1 h 05");
     expect(heureDepart(3_600_000, 25)).toBe(1_800_000);

@@ -18,7 +18,7 @@ export const minutes = (metres, mode) => Math.max(1, Math.ceil(metres / ((MODES[
 export const estimer = (a, b, mode) => minutes(distance(a, b) * DETOUR, mode);
 
 export const texteDistance = (m) =>
-  m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km`;
+  m < 995 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km`;
 export const texteDuree = (min) => (min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")}`);
 
 /** Heure de départ conseillée, avec cinq minutes de marge. */

@@ -2,6 +2,16 @@
 
 Choisissez un lieu et une heure, envoyez l'invitation : la personne voit la carte, son trajet, l'heure à laquelle partir, et répond. **Sans compte ni serveur.**
 
+## Voir le site
+
+**[geordv-demo.onrender.com](https://geordv-demo.onrender.com)**
+
+Les rendez-vous et les contacts d'exemple sont fictifs. Ce que vous ajoutez reste dans votre navigateur.
+
+![Accueil](docs/accueil.png)
+
+![Trajet vers un rendez-vous](docs/trajet.png)
+
 Deux applications parlent le même langage :
 
 | | Version web (`web/`) | Application Android (`app/`) |
