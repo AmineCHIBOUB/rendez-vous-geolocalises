@@ -1,8 +1,39 @@
-# GeoRDV : rendez-vous géolocalisés par SMS
+# GeoRDV : se donner rendez-vous sur une carte
 
-Application Android qui permet d'**inviter ses contacts à un rendez-vous géolocalisé par simple SMS**, sans connexion Internet ni compte utilisateur. Les invités reçoivent une notification, voient le lieu sur une carte, la distance et le temps de trajet, et répondent en un clic.
+Choisissez un lieu et une heure, envoyez l'invitation : la personne voit la carte, son trajet, l'heure à laquelle partir, et répond. **Sans compte ni serveur.**
 
-Projet réalisé à l'ENSEIRB-MATMECA, en Java natif Android, **sans aucune bibliothèque externe**.
+Deux applications parlent le même langage :
+
+| | Version web (`web/`) | Application Android (`app/`) |
+|---|---|---|
+| Invitation | un lien, un QR code, SMS ou WhatsApp | un SMS lu par l'application |
+| Technique | React, Vite, Leaflet, cartes et itinéraires de l'IGN | Java natif, sans bibliothèque externe |
+
+Projet commencé à l'ENSEIRB-MATMECA avec l'application Android, puis prolongé par la version web.
+
+## Version web
+
+- **Accueil** : prochain rendez-vous, heure de départ conseillée, invitations en attente, tout sur la carte
+- **Lieu équitable** : propose les lieux où le trajet le plus long est le plus court, selon le quartier de chacun
+- **Trajet réel** à pied, à vélo ou en voiture, avec le tracé des rues
+- **Invitations** : lien personnel, QR code, réponse avec un mot, relance, modification, annulation
+- **Arrivées** : simulation accélérée de chaque participant sur son itinéraire
+- **Agenda** (`.ics` avec rappel), contacts, alerte si deux rendez-vous se suivent de trop près, thème sombre, téléphone
+
+```bash
+cd web
+npm install
+npm run dev     # http://localhost:5173
+npm test
+```
+
+**Comment une invitation voyage sans serveur.** Elle est écrite dans le lien, après le `#`, une partie que le navigateur n'envoie jamais au site. La réponse revient par un autre lien. Le contenu reprend le protocole SMS décrit plus bas : un SMS de l'application Android peut être collé dans la version web.
+
+**Limites assumées.** Un lien n'est pas signé : il faut faire confiance à la personne qui l'envoie. Le rappel ne s'affiche que si l'onglet est ouvert, d'où l'export vers l'agenda. Les adresses et itinéraires passent par la [Géoplateforme de l'IGN](https://geoservices.ign.fr/), limitée à la France ; si elle ne répond pas, le trajet est estimé à vol d'oiseau. Dans la démonstration, les contacts sont fictifs et répondent tout seuls.
+
+Photos [Unsplash](https://unsplash.com/license), icônes [Lucide](https://lucide.dev) (ISC), police Onest (OFL).
+
+# Application Android
 
 ## Fonctionnalités
 
@@ -102,6 +133,7 @@ Configuration : Android 5.0 minimum (API 21), cible Android 15 (API 35).
 | 2 | Affichage du lieu sur une carte |
 | 3 | Lieu du rendez-vous saisi manuellement |
 | 4 | Titre, date et heure, notifications, historique, suivi des réponses, message de réponse, distance et itinéraire, rappels, annulation, partage, tests unitaires |
+| 5 | Version web : liens d'invitation, lieu équitable, itinéraires réels |
 
 ## Auteur
 

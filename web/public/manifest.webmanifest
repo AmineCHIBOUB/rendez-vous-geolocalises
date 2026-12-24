@@ -1,0 +1,1 @@
+{ "name": "GeoRDV", "short_name": "GeoRDV", "lang": "fr", "start_url": "/", "display": "standalone", "background_color": "#f4f2fb", "theme_color": "#3b2a8c", "icons": [{ "src": "/icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }
